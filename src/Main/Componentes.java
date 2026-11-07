@@ -47,8 +47,8 @@ public class Componentes extends JPanel implements ActionListener{
     public void actionPerformed(ActionEvent e) {
         protagonista.mover();
         inimigo.moverInimigo();
-        bolaNegra.ataqueBN();
         colisao.colisaoBN();
+        bolaNegra.tiro();
 
 
         repaint();

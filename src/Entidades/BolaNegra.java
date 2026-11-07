@@ -3,26 +3,53 @@ package Entidades;
 import Main.Controle;
 
 import java.awt.*;
+import javax.imageio.ImageIO;
+import java.io.File;
+import java.io.EOFException;
+import java.io.IOException;
 
 public class BolaNegra {
-    public int speedBNN = 5, posxBN = 100, posyBN = 100, distanciaAtaque = 5;
-    public int larguraBN = 10, alturaBN = 10;
+    public int speedBNN = 5, posxBN = -40, posyBN = -40, distanciaAtaque = 15;
+    public int larguraBN = 10, alturaBN = 10; boolean balaAtiva;
     Controle controle;
     Protagonista protagonista;
+    Image tiro;
 
     public BolaNegra(Protagonista pt, Controle c) {
         controle = c;
         protagonista = pt;
+        try {
+            tiro = ImageIO.read(new File("Sprites/tirop.png"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void skinBN(Graphics g){
-        g.setColor(Color.BLACK);
-        g.fillOval(posxBN,posyBN,larguraBN,alturaBN);
+        g.drawImage(tiro,posxBN,posyBN,larguraBN,alturaBN,null);
+    }
+
+
+    public void tiro(){
+        if (balaAtiva){
+            if (posxBN < 640){
+                posxBN += distanciaAtaque;
+            }
+            else {
+                balaAtiva = false;
+            }
+        }
+        if (controle.ataqueDireito){
+            posxBN = protagonista.posx + 30;
+            posyBN = protagonista.posy + 15;
+            balaAtiva = true;
+
+        }
     }
 
 
 
-    public void ataqueBN(){
+   /* public void ataqueBN(){
         distanciaAtaque = 4;
         if (controle.ataqueDireito == true ){
 
@@ -54,6 +81,6 @@ public class BolaNegra {
             posxBN = protagonista.posx - 40;
         }
 
-    }
+    } */
 
 }
