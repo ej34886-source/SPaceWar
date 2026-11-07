@@ -1,4 +1,5 @@
 package Main;
+import Entidades.Background;
 import Entidades.BolaNegra;
 import Entidades.Inimigo;
 import Entidades.Protagonista;
@@ -19,6 +20,7 @@ public class Componentes extends JPanel implements ActionListener{
     BolaNegra bolaNegra = new BolaNegra(protagonista,controle);
     Inimigo inimigo =new Inimigo(controle,protagonista, bolaNegra);
     Colisao colisao = new Colisao(protagonista, inimigo, bolaNegra);
+    Background background = new Background();
 
 
 
@@ -30,7 +32,7 @@ public class Componentes extends JPanel implements ActionListener{
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
-
+        background.desenharBackground(g);
         inimigo.SkinInimigo(g);
         protagonista.skinProtagonista(g);
         bolaNegra.skinBN(g);
