@@ -11,10 +11,10 @@ public class Inimigo {
     public int inimigoX = 0, inimigoY = 0, inimigoSpeed = 2,alturaInimigo = 15,larguraInimigo = 15;
 
 
-    public Inimigo(Controle ct, Protagonista pt, BolaNegra bn){
+    public Inimigo(Controle ct, Protagonista pt){
         controle = ct;
         protagonista = pt;
-        bolaNegra = bn;
+
     }
 
     Rectangle inimigoHB = new Rectangle(inimigoX,inimigoY,larguraInimigo,alturaInimigo);

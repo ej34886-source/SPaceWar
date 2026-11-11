@@ -3,37 +3,41 @@ package Logica;
 import Entidades.BolaNegra;
 import Entidades.Inimigo;
 import Entidades.Protagonista;
-import Main.Controle;
 
 import java.awt.*;
 
 public class Colisao {
     Protagonista protagonista;
     Inimigo inimigo;
-    BolaNegra bolaNegra;
-    public Colisao(Protagonista p, Inimigo in, BolaNegra bn){
+    GeradorTiro geradorTiro;
+    public Colisao(Protagonista p, Inimigo in, GeradorTiro geradorTiro ){
         protagonista = p;
         inimigo = in;
-        bolaNegra = bn;
+        this.geradorTiro = geradorTiro;
 
 
     }
+    public Colisao(Protagonista p, Inimigo in ) {
+        protagonista = p;
+        inimigo = in;
 
+    }
+    public void colisaoBN() {
+        Rectangle inimigoH = new Rectangle(inimigo.inimigoX, inimigo.inimigoY, inimigo.larguraInimigo, inimigo.alturaInimigo);
+        Rectangle tiro;
 
+        for (int i = geradorTiro.listaTiro.size()-1;i >= 0;i--){
+            BolaNegra bolaNegra;
+            bolaNegra = geradorTiro.listaTiro.get(i);
+            tiro = new Rectangle(bolaNegra.posxBN,bolaNegra.posyBN,bolaNegra.larguraBN,bolaNegra.alturaBN);
+            if (tiro.intersects(inimigoH)){
+                inimigo.inimigoX = 400;
+                geradorTiro.listaTiro.remove(i);
 
+            }
 
-    Rectangle inimigoHB;
-    Rectangle bolaNegrA;
-
-
-
-
-    public void colisaoBN(){
-        Rectangle inimigoHB = new Rectangle(inimigo.inimigoX,inimigo.inimigoY,inimigo.larguraInimigo,inimigo.alturaInimigo);
-        Rectangle bolaNegrA = new Rectangle(bolaNegra.posxBN,bolaNegra.posyBN,bolaNegra.larguraBN,bolaNegra.alturaBN);
-        if (inimigoHB.intersects(bolaNegrA)){
-            inimigo.inimigoX = 400;
         }
-    }
 
+
+    }
 }

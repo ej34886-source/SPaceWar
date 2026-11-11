@@ -4,6 +4,7 @@ import Entidades.BolaNegra;
 import Entidades.Inimigo;
 import Entidades.Protagonista;
 import Logica.Colisao;
+import Logica.GeradorTiro;
 import org.w3c.dom.ls.LSOutput;
 
 import javax.swing.*;
@@ -19,10 +20,11 @@ public class Componentes extends JPanel implements ActionListener{
     Controle controle = new Controle();
     Protagonista protagonista = new Protagonista(controle);
     private Component component;
-    BolaNegra bolaNegra = new BolaNegra(protagonista,controle,protagonista.posx,protagonista.posy);
-    Inimigo inimigo =new Inimigo(controle,protagonista, bolaNegra);
-    Colisao colisao = new Colisao(protagonista, inimigo, bolaNegra);
+    GeradorTiro geradorTiro = new GeradorTiro(controle);
+    Inimigo inimigo =new Inimigo(controle,protagonista);
+    Colisao colisao = new Colisao(protagonista, inimigo, geradorTiro);
     Background background = new Background();
+
 
 
 
@@ -36,6 +38,8 @@ public class Componentes extends JPanel implements ActionListener{
         background.desenharBackground(g);
         inimigo.SkinInimigo(g);
         protagonista.skinProtagonista(g);
+        geradorTiro.desenhar(g);
+
 
 
 
@@ -50,8 +54,11 @@ public class Componentes extends JPanel implements ActionListener{
     public void actionPerformed(ActionEvent e) {
         protagonista.mover();
         inimigo.moverInimigo();
+        geradorTiro.atirar(protagonista.posx+20,protagonista.posy+15);
+        geradorTiro.soltar();
+        geradorTiro.atualizar();
         colisao.colisaoBN();
-        bolaNegra.tiro();
+
 
 
 
