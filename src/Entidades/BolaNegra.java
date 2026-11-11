@@ -7,15 +7,26 @@ import javax.imageio.ImageIO;
 import java.io.File;
 import java.io.EOFException;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class BolaNegra {
-    public int speedBNN = 5, posxBN = -40, posyBN = -40, distanciaAtaque = 15;
-    public int larguraBN = 10, alturaBN = 10; boolean balaAtiva;
+    public int posxBN , posyBN , distanciaAtaque;
+    public int larguraBN = 10, alturaBN = 10;
+
     Controle controle;
     Protagonista protagonista;
     Image tiro;
 
-    public BolaNegra(Protagonista pt, Controle c) {
+
+
+
+
+
+
+
+    public BolaNegra( Protagonista pt, Controle c,int posxBN, int posyBN) {
+        this.posxBN = posxBN;
+        this.posyBN = posyBN;
         controle = c;
         protagonista = pt;
         try {
@@ -23,30 +34,19 @@ public class BolaNegra {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+
+
+
     }
 
     public void skinBN(Graphics g){
         g.drawImage(tiro,posxBN,posyBN,larguraBN,alturaBN,null);
+
+
+
+
     }
-
-
-    public void tiro(){
-        if (balaAtiva){
-            if (posxBN < 640){
-                posxBN += distanciaAtaque;
-            }
-            else {
-                balaAtiva = false;
-            }
-        }
-        if (controle.ataqueDireito){
-            posxBN = protagonista.posx + 30;
-            posyBN = protagonista.posy + 15;
-            balaAtiva = true;
-
-        }
-    }
-
 
 
    /* public void ataqueBN(){

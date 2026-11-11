@@ -1,8 +1,10 @@
 package Main;
+import Entidades.BolaNegra;
 import Entidades.Protagonista;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Janela {
     public static void main(String[] args) {
@@ -16,8 +18,10 @@ public class Janela {
 
 
 
+
         painelTela.add(menu,"MENU");
         painelTela.add(jogo,"JOGO");
+
 
 
         janela.setTitle("DarkWizard");
