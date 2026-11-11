@@ -16,12 +16,7 @@ public class BolaNegra {
     Controle controle;
     Protagonista protagonista;
     Image tiro;
-
-
-
-
-
-
+    private boolean balaAtiva;
 
 
     public BolaNegra( Protagonista pt, Controle c,int posxBN, int posyBN) {
@@ -34,53 +29,40 @@ public class BolaNegra {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+    public void tiro(){
+        ArrayList<BolaNegra> listaTiro = new ArrayList<>();
+        BolaNegra bolaNegra1;
 
 
+        if (controle.ataqueDireito) {
 
+            balaAtiva = true;
+            bolaNegra1 = new BolaNegra(protagonista, controle, protagonista.posx, protagonista.posy);
+            bolaNegra1.posxBN = protagonista.posx + 30;
+            bolaNegra1.posyBN = protagonista.posy + 15;
+            listaTiro.add(bolaNegra1);
+        }
+
+        for (int i = listaTiro.size()-1;i >=0;i--){
+            BolaNegra b = listaTiro.get(i);
+            if (b.posxBN < 640) {
+                b.distanciaAtaque = 15;
+                b.posxBN += b.distanciaAtaque;
+            } else {
+                listaTiro.remove(i);
+            }
+        }
 
     }
 
     public void skinBN(Graphics g){
         g.drawImage(tiro,posxBN,posyBN,larguraBN,alturaBN,null);
-
-
-
+        for (int i = 0; i < listaTiro.size();i++){
+            listaTiro.get(i).skinBN(g);
+        }
 
     }
 
-
-   /* public void ataqueBN(){
-        distanciaAtaque = 4;
-        if (controle.ataqueDireito == true ){
-
-            posxBN += distanciaAtaque;
-        }
-        if (controle.ataqueEsquerdo == true ){
-
-            posxBN -= distanciaAtaque;
-        }
-        if (controle.ataqueCima == true ){
-
-            posyBN -= distanciaAtaque;
-        }
-        if (controle.ataqueBaixo == true ){
-
-            posyBN += distanciaAtaque;
-        }
-        
-        if (posyBN < protagonista.posy - 40){
-            posyBN = protagonista.posy -40;
-        }
-        if (posyBN > protagonista.posy + 40){
-            posyBN = protagonista.posy +40;
-        }
-        if (posxBN > protagonista.posx + 40){
-            posxBN = protagonista.posx +40;
-        }
-        if (posxBN <   protagonista.posx - 40){
-            posxBN = protagonista.posx - 40;
-        }
-
-    } */
 
 }
