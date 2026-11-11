@@ -15,9 +15,9 @@ public class Protagonista {
     public int posx = 100; public int posy = 100; public int speed = 5;
     public int largura = 30; public int altura = 30;
     protected int quadroAtual = 0;
+    public int vidaProtagonista = 3;
 
     public void skinProtagonista(Graphics g){
-
         g.setColor(Color.cyan);
         g.drawImage(sprite,posx,posy,40,40,null);
         largura = 15;

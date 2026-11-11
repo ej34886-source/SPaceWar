@@ -4,6 +4,8 @@ import Entidades.BolaNegra;
 import Entidades.Inimigo;
 import Entidades.Protagonista;
 import Logica.Colisao;
+import Logica.GeradorInimigo;
+import Logica.GeradorTiro;
 import org.w3c.dom.ls.LSOutput;
 
 import javax.swing.*;
@@ -19,24 +21,27 @@ public class Componentes extends JPanel implements ActionListener{
     Controle controle = new Controle();
     Protagonista protagonista = new Protagonista(controle);
     private Component component;
-    BolaNegra bolaNegra = new BolaNegra(protagonista,controle,protagonista.posx,protagonista.posy);
-    Inimigo inimigo =new Inimigo(controle,protagonista, bolaNegra);
-    Colisao colisao = new Colisao(protagonista, inimigo, bolaNegra);
+    Inimigo inimigo =new Inimigo(controle,protagonista);
+    GeradorInimigo geradorInimigo = new GeradorInimigo(controle, protagonista);
+    GeradorTiro geradorTiro = new GeradorTiro(controle,geradorInimigo);
+    Colisao colisao = new Colisao(protagonista, inimigo, geradorTiro, geradorInimigo);
+
+
     Background background = new Background();
-
-
-
-    public int vidaProtagonista, vidaInimigo;
-
-
 
     @Override
     protected void paintComponent(Graphics g){
         super.paintComponent(g);
         background.desenharBackground(g);
-        inimigo.SkinInimigo(g);
         protagonista.skinProtagonista(g);
-
+        geradorTiro.desenhar(g);
+        geradorInimigo.desemharExercito(g);
+        geradorInimigo.nascimento();
+        geradorInimigo.moverExercito();
+        colisao.colisaoBN();
+        colisao.colisaoInimigo();
+        g.setColor(Color.white);
+        g.drawString(String.valueOf("VIDA: "+protagonista.vidaProtagonista+"/3"),1,10);
 
 
     }
@@ -50,8 +55,11 @@ public class Componentes extends JPanel implements ActionListener{
     public void actionPerformed(ActionEvent e) {
         protagonista.mover();
         inimigo.moverInimigo();
+        geradorTiro.atirar(protagonista.posx+20,protagonista.posy+15);
+        geradorTiro.soltar();
+        geradorTiro.atualizar();
         colisao.colisaoBN();
-        bolaNegra.tiro();
+
 
 
 

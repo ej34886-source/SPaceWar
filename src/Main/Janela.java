@@ -16,9 +16,6 @@ public class Janela {
         Componentes jogo = new Componentes();
 
 
-
-
-
         painelTela.add(menu,"MENU");
         painelTela.add(jogo,"JOGO");
 
