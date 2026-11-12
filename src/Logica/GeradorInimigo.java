@@ -15,7 +15,7 @@ public class GeradorInimigo {
     }
     Controle controle;
     Protagonista protagonista;
-    int delayResurgimento = 70;
+    int delayResurgimento = 50;
     int gerenciador = 0;
     Random random = new Random();
 
@@ -33,7 +33,6 @@ public class GeradorInimigo {
             inimigo.inimigoY = posYIN;
 
             listaInimigo.add(inimigo);
-
             gerenciador = 0;
         }
     }

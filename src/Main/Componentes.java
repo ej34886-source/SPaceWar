@@ -25,6 +25,7 @@ public class Componentes extends JPanel implements ActionListener{
     GeradorInimigo geradorInimigo = new GeradorInimigo(controle, protagonista);
     GeradorTiro geradorTiro = new GeradorTiro(controle,geradorInimigo);
     Colisao colisao = new Colisao(protagonista, inimigo, geradorTiro, geradorInimigo);
+    GameOver gameOver = new GameOver(protagonista);
 
 
     Background background = new Background();
@@ -36,13 +37,14 @@ public class Componentes extends JPanel implements ActionListener{
         protagonista.skinProtagonista(g);
         geradorTiro.desenhar(g);
         geradorInimigo.desemharExercito(g);
-        geradorInimigo.nascimento();
-        geradorInimigo.moverExercito();
-        colisao.colisaoBN();
-        colisao.colisaoInimigo();
-        g.setColor(Color.white);
-        g.drawString(String.valueOf("VIDA: "+protagonista.vidaProtagonista+"/3"),1,10);
 
+
+        g.setColor(Color.red);
+        g.drawString(String.valueOf("VIDA: "+protagonista.vidaProtagonista+"/3"),20,15);
+        protagonista.desenharCeC(g);
+        gameOver.desenharGameOver(g);
+        g.setColor(Color.WHITE);
+        g.drawString(String.valueOf(colisao.abates),610,15);
 
     }
 
@@ -59,6 +61,11 @@ public class Componentes extends JPanel implements ActionListener{
         geradorTiro.soltar();
         geradorTiro.atualizar();
         colisao.colisaoBN();
+        colisao.colisaoInimigo();
+        geradorInimigo.nascimento();
+        geradorInimigo.moverExercito();
+
+
 
 
 

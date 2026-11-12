@@ -37,6 +37,7 @@ public class Inimigo {
     public void moverInimigo(){
 
 
+
         if (inimigoX < protagonista.posx){
             inimigoX += inimigoSpeed;
         }

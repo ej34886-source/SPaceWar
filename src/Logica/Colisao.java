@@ -12,6 +12,8 @@ public class Colisao {
     GeradorTiro geradorTiro;
     GeradorInimigo geradorInimigo;
     Rectangle inimigoH;
+    public int abates = 0;
+    public int nivel = 0;
 
     public Colisao(Protagonista protagonista, Inimigo inimigo, GeradorTiro geradorTiro, GeradorInimigo geradorInimigo) {
         this.protagonista = protagonista;
@@ -35,6 +37,7 @@ public class Colisao {
                 Rectangle inimigoHT = new  Rectangle(inimigo1.inimigoX,inimigo1.inimigoY,inimigo1.larguraInimigo,inimigo1.alturaInimigo);
                 if (inimigoHT.intersects(tiro)){
                     geradorInimigo.listaInimigo.remove(j);
+                    abates += 1;
                     geradorTiro.listaTiro.remove(i);
                 }
             } break;
@@ -51,9 +54,10 @@ public class Colisao {
                         protagonista.posx = 0;
                         protagonista.vidaProtagonista -=1;
                     }
+
                 }
-
-
             }
+
         }
+
 

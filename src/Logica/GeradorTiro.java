@@ -45,6 +45,7 @@ public class GeradorTiro {
         }
     }
 
+
     public void atualizar() {
         Rectangle exHT;
         for (int i = listaTiro.size() - 1; i >= 0; i--) {
@@ -54,9 +55,6 @@ public class GeradorTiro {
             }else {
                 bolaNegra.posxBN += bolaNegra.speedBN;
             }
-
-
-
         }
     }
 
@@ -65,7 +63,4 @@ public class GeradorTiro {
             listaTiro.get(i).skinBN(g);
         }
     }
-
-
-
 }
