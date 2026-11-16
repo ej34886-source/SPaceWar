@@ -25,7 +25,10 @@ public class Componentes extends JPanel implements ActionListener{
     GeradorInimigo geradorInimigo = new GeradorInimigo(controle, protagonista);
     GeradorTiro geradorTiro = new GeradorTiro(controle,geradorInimigo);
     Colisao colisao = new Colisao(protagonista, inimigo, geradorTiro, geradorInimigo);
-    GameOver gameOver = new GameOver(protagonista);
+    CardLayout cardLayout = new CardLayout();
+    JPanel painelTela = new JPanel();
+    GameOver gameOver = new GameOver(protagonista,cardLayout,painelTela );
+
 
 
     Background background = new Background();
@@ -42,7 +45,6 @@ public class Componentes extends JPanel implements ActionListener{
         g.setColor(Color.red);
         g.drawString(String.valueOf("VIDA: "+protagonista.vidaProtagonista+"/3"),20,15);
         protagonista.desenharCeC(g);
-        gameOver.desenharGameOver(g);
         g.setColor(Color.WHITE);
         g.drawString(String.valueOf(colisao.abates),610,15);
 
@@ -64,8 +66,7 @@ public class Componentes extends JPanel implements ActionListener{
         colisao.colisaoInimigo();
         geradorInimigo.nascimento();
         geradorInimigo.moverExercito();
-
-
+        gameOver.mostrarTela();
 
 
 

@@ -20,5 +20,4 @@ public class Background {
             throw new RuntimeException(e);
         }
     }
-
 }

@@ -4,10 +4,10 @@ import javax.swing.*;
 import java.awt.*;
 
 public class Menu extends JPanel{
-    private CardLayout cl;
+    private CardLayout cardLayout;
     private JPanel container;
     public Menu(CardLayout cardLayout,JPanel jPanel){
-        this.cl  = cardLayout;
+        this.cardLayout  = cardLayout;
         this.container = jPanel;
 
         setLayout(new GridLayout());
@@ -17,12 +17,9 @@ public class Menu extends JPanel{
             System.exit(0);
         });
         button.addActionListener(e -> {
-            cl.show(container, "JOGO");
-
-
+            cardLayout.show(container, "JOGO");
         });
         add(button);
         add(button1);
-
     }
 }

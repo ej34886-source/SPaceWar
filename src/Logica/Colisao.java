@@ -39,8 +39,9 @@ public class Colisao {
                     geradorInimigo.listaInimigo.remove(j);
                     abates += 1;
                     geradorTiro.listaTiro.remove(i);
+                    break;
                 }
-            } break;
+            }
         }
     }
 
