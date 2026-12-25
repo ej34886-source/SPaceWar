@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 public class Janela {
     public static void main(String[] args) {
+        // so pra att kkk
         JFrame janela = new JFrame();
         CardLayout cardLayout = new CardLayout();
         JPanel painelTela = new JPanel(cardLayout);
